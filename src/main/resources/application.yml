@@ -26,3 +26,16 @@ management:
     web:
       exposure:
         include: health,info
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  packages-to-scan:
+    - org.cubectl.gateway
+  open-api:
+    info:
+      title: Cubectl Gateway API
+      version: v1
+      description: Gateway endpoints and routed Cubectl API entrypoint
