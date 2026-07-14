@@ -17,24 +17,24 @@ class GatewayRouteConfigurationTests @Autowired constructor(
     fun `instance service route covers MVP endpoints`() {
         assertEquals(
             "instance-service",
-            environment.getProperty("spring.cloud.gateway.mvc.routes[1].id"),
+            environment.getProperty("spring.cloud.gateway.server.webmvc.routes[1].id"),
         )
-        assertFalse(environment.getProperty("spring.cloud.gateway.mvc.routes[1].uri").isNullOrBlank())
+        assertFalse(environment.getProperty("spring.cloud.gateway.server.webmvc.routes[1].uri").isNullOrBlank())
         assertEquals(
             "Path=/api/v1/instances/**,/api/v1/admin/resources",
-            environment.getProperty("spring.cloud.gateway.mvc.routes[1].predicates[0]"),
+            environment.getProperty("spring.cloud.gateway.server.webmvc.routes[1].predicates[0]"),
         )
     }
 
     @Test
     fun `gateway configuration does not remove authorization header`() {
         val routeFilters = generateSequence(0) { index -> index + 1 }
-            .map { index -> environment.getProperty("spring.cloud.gateway.mvc.routes[1].filters[$index]") }
+            .map { index -> environment.getProperty("spring.cloud.gateway.server.webmvc.routes[1].filters[$index]") }
             .takeWhile { filter -> filter != null }
             .filterNotNull()
             .toList()
         val defaultFilters = generateSequence(0) { index -> index + 1 }
-            .map { index -> environment.getProperty("spring.cloud.gateway.mvc.default-filters[$index]") }
+            .map { index -> environment.getProperty("spring.cloud.gateway.server.webmvc.default-filters[$index]") }
             .takeWhile { filter -> filter != null }
             .filterNotNull()
             .toList()
